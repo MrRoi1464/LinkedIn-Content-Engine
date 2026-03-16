@@ -4,6 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description"
+        content="LinkedIn Content Engine by PropFlow AI — Manage your swipe file, generate posts, and track your content calendar.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f0f14">
     <title>LinkedIn Content Engine — PropFlow</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -695,6 +700,311 @@
             opacity: 1;
         }
 
+        /* FILTER PILLS */
+        .filter-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .filter-pill {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text2);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-pill.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .filter-pill:hover:not(.active) {
+            border-color: var(--accent2);
+            color: var(--accent2);
+        }
+
+        .post-count {
+            font-size: 12px;
+            color: var(--text2);
+            margin-bottom: 12px;
+        }
+
+        /* QUICK TEMPLATES */
+        .template-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .template-btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px dashed var(--border);
+            background: transparent;
+            color: var(--text2);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .template-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent2);
+            border-style: solid;
+            background: rgba(99, 102, 241, 0.06);
+        }
+
+        /* CHAR COUNTER */
+        .char-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text2);
+        }
+
+        .char-counter .count {
+            font-weight: 600;
+        }
+
+        .char-counter .count.green {
+            color: var(--green);
+        }
+
+        .char-counter .count.orange {
+            color: var(--orange);
+        }
+
+        .char-counter .count.red {
+            color: var(--red);
+        }
+
+        .read-info {
+            font-size: 11px;
+            color: var(--text2);
+        }
+
+        /* MICRO-ANIMATIONS */
+        .tab-content {
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn {
+            transition: all 0.15s;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .toast {
+            transition: opacity 0.3s, transform 0.3s;
+            transform: translateX(-50%) translateY(20px);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* DONUT CHART */
+        .donut-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .donut-chart {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .donut-center {
+            position: absolute;
+            inset: 25px;
+            background: var(--surface);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .donut-center .num {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent2);
+        }
+
+        .donut-center .lbl {
+            font-size: 10px;
+            color: var(--text2);
+        }
+
+        .donut-legend {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text2);
+            padding: 3px 0;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .legend-target {
+            font-size: 10px;
+            color: var(--text2);
+            opacity: 0.6;
+            margin-left: auto;
+        }
+
+        /* WEEKLY GOAL */
+        .weekly-goal {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .goal-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .goal-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .goal-dot.filled {
+            background: var(--green);
+            border-color: var(--green);
+            color: white;
+        }
+
+        .goal-info {
+            flex: 1;
+        }
+
+        .goal-info .goal-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .goal-info .goal-sub {
+            font-size: 12px;
+            color: var(--text2);
+        }
+
+        /* ACTIVITY FEED */
+        .activity-feed {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text2);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .activity-time {
+            font-size: 10px;
+            color: var(--text2);
+            opacity: 0.6;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        /* IMPROVED TODAY */
+        .today-marker {
+            border-color: var(--green) !important;
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.2);
+        }
+
+        .today-badge {
+            background: var(--green);
+            color: white;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        /* EXPORT/IMPORT */
+        .data-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
         @media (min-width: 768px) {
             .tab-content {
                 max-width: 640px;
@@ -708,6 +1018,10 @@
 
             .stat-grid {
                 grid-template-columns: repeat(4, 1fr);
+            }
+
+            .donut-container {
+                flex-wrap: nowrap;
             }
         }
     </style>
@@ -773,6 +1087,20 @@
             <input type="text" id="swipeSearch" placeholder="Search posts..." oninput="renderSwipeFile()">
         </div>
 
+        <div class="filter-row" id="filterRow">
+            <button class="filter-pill active" onclick="setFilter('all')">All</button>
+            <button class="filter-pill" onclick="setFilter('AI in Daily PM Work')">AI in PM</button>
+            <button class="filter-pill" onclick="setFilter('PropFlow AI')">PropFlow</button>
+            <button class="filter-pill" onclick="setFilter('Practical Tools')">Tools & Tips</button>
+            <button class="filter-pill" onclick="setFilter('Industry Insights')">Industry</button>
+            <button class="filter-pill" onclick="setFilter('Behind the Scenes')">Behind Scenes</button>
+            <button class="filter-pill" onclick="setFilter('high')" style="margin-left:8px;">🔥 High</button>
+            <button class="filter-pill" onclick="setFilter('medium')">👍 Medium</button>
+            <button class="filter-pill" onclick="setFilter('low')">📝 Low</button>
+        </div>
+
+        <div class="post-count" id="postCount"></div>
+
         <div id="swipeList"></div>
     </div>
 
@@ -781,6 +1109,14 @@
         <div class="page-header">
             <h1>✍️ Post Generator</h1>
             <p>Draft posts in your voice — direct, practical, no hype</p>
+        </div>
+
+        <div class="template-row">
+            <button class="template-btn" onclick="loadTemplate('story')">📖 Story</button>
+            <button class="template-btn" onclick="loadTemplate('tip')">💡 Tip / How-to</button>
+            <button class="template-btn" onclick="loadTemplate('question')">❓ Question</button>
+            <button class="template-btn" onclick="loadTemplate('casestudy')">📊 Case Study</button>
+            <button class="template-btn" onclick="loadTemplate('lesson')">🎓 Lesson Learned</button>
         </div>
 
         <div class="card">
@@ -828,6 +1164,10 @@
         <div class="generator-output" id="genOutput">
             <h3>📝 Your Draft</h3>
             <div class="generated-post" id="genPreview"></div>
+            <div class="char-counter">
+                <span>Characters: <span class="count" id="charCount">0</span> / 1,300</span>
+                <span class="read-info" id="readInfo">0 words · ~0 min read</span>
+            </div>
             <div class="gen-actions">
                 <button class="btn btn-accent btn-sm" onclick="copyPost()">📋 Copy</button>
                 <button class="btn btn-ghost btn-sm" onclick="saveDraft()">💾 Save Draft</button>
@@ -863,6 +1203,10 @@
             <p>Your content stats at a glance</p>
         </div>
         <div class="stat-grid" id="statsGrid"></div>
+        <div class="card" style="margin-top: 12px;">
+            <h3 style="font-size: 14px; margin-bottom: 8px;">🎯 This Week's Goal</h3>
+            <div id="weeklyGoal"></div>
+        </div>
         <div class="card" style="margin-top: 16px;">
             <h3 style="font-size: 14px; margin-bottom: 12px;">Pillar Distribution</h3>
             <div id="pillarChart"></div>
@@ -870,6 +1214,16 @@
         <div class="card" style="margin-top: 12px;">
             <h3 style="font-size: 14px; margin-bottom: 8px;">🔥 Posting Streak</h3>
             <div id="streakDisplay"></div>
+        </div>
+        <div class="card" style="margin-top: 12px;">
+            <h3 style="font-size: 14px; margin-bottom: 8px;">📋 Recent Activity</h3>
+            <div class="activity-feed" id="activityFeed"></div>
+        </div>
+        <div class="data-actions">
+            <button class="btn btn-ghost btn-sm" onclick="exportAllData()" style="flex:1;">📦 Export Backup</button>
+            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFile').click()"
+                style="flex:1;">📥 Import Data</button>
+            <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importAllData(event)">
         </div>
     </div>
 
@@ -891,10 +1245,48 @@
         // ═══════════════════════════════════════════
         // DATA STORE
         // ═══════════════════════════════════════════
-        const STORAGE_KEYS = { swipe: 'li_engine_swipe', drafts: 'li_engine_drafts', calendar: 'li_engine_calendar', posted: 'li_engine_posted' };
+        const STORAGE_KEYS = { swipe: 'li_engine_swipe', drafts: 'li_engine_drafts', calendar: 'li_engine_calendar', posted: 'li_engine_posted', activity: 'li_engine_activity' };
 
         function load(key) { return JSON.parse(localStorage.getItem(STORAGE_KEYS[key]) || '[]'); }
         function save(key, data) { localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(data)); }
+
+        // Active filter
+        let activeFilter = 'all';
+
+        function setFilter(val) {
+            activeFilter = val;
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            renderSwipeFile();
+        }
+
+        // Activity log
+        function logActivity(icon, text) {
+            const activities = JSON.parse(localStorage.getItem(STORAGE_KEYS.activity) || '[]');
+            activities.unshift({ icon, text, time: new Date().toISOString() });
+            if (activities.length > 50) activities.length = 50;
+            localStorage.setItem(STORAGE_KEYS.activity, JSON.stringify(activities));
+        }
+
+        // Quick Templates
+        const TEMPLATES = {
+            story: { hook: 'Last week something happened that changed how I think about property management.', body: 'Here\'s what went down — I was handling a routine task when I decided to try a different approach...', result: 'The result? What normally takes 2 hours was done in 15 minutes.', takeaway: 'What routine task are you still doing the hard way?' },
+            tip: { hook: 'One simple trick I use every day to manage 27 tenants more efficiently.', body: 'Step 1: Open your tool.\nStep 2: Set up the workflow.\nStep 3: Let it run.', result: 'This saves me roughly 30 minutes every single day.', takeaway: 'Try it this week and let me know if it works for you.' },
+            question: { hook: 'I\'ve been thinking about this all week and I want your honest opinion.', body: 'As property managers, we\'re told that X is the standard approach. But what if that\'s wrong?', result: '', takeaway: 'What do you think — is the old way still valid or is it time to change?' },
+            casestudy: { hook: 'We reduced our response time by 40%. Here\'s exactly how.', body: 'The problem: tenants were waiting 48+ hours for non-urgent requests.\nThe solution: we implemented an automated triage system that categorizes and routes requests instantly.', result: 'Response time dropped from 48 hours to under 4. Tenant satisfaction scores went up 25%.', takeaway: 'The tool cost us nothing. DM me if you want the setup details.' },
+            lesson: { hook: 'I made a mistake last month that cost our team 3 days of work.', body: 'We assumed the old process was fine. We didn\'t test the new system properly before going live. Things broke.', result: 'The lesson: always run parallel systems for at least one week before switching.', takeaway: 'What\'s the most expensive lesson you\'ve learned in property management?' }
+        };
+
+        function loadTemplate(type) {
+            const t = TEMPLATES[type];
+            if (!t) return;
+            document.getElementById('genHook').value = t.hook;
+            document.getElementById('genBody').value = t.body;
+            document.getElementById('genResult').value = t.result;
+            document.getElementById('genTakeaway').value = t.takeaway;
+            document.getElementById('genType').value = type;
+            showToast('📝 Template loaded — customize it!');
+        }
 
         // SEED DATA — Pre-loaded swipe file from LinkedIn research
         const SEED_POSTS = [
@@ -999,6 +1391,7 @@
             document.getElementById('swipeUrl').value = '';
             document.getElementById('addPostForm').classList.add('collapsed');
             showToast('✅ Post saved to swipe file');
+            logActivity('📋', `Added to swipe file: ${post.author}`);
             renderSwipeFile();
         }
 
@@ -1008,6 +1401,7 @@
             swipe = swipe.filter(p => p.id !== id);
             save('swipe', swipe);
             renderSwipeFile();
+            logActivity('🗑️', 'Removed post from swipe file');
             showToast('Removed');
         }
 
@@ -1034,14 +1428,15 @@
             const container = document.getElementById('swipeList');
             const swipe = load('swipe');
             const search = (document.getElementById('swipeSearch')?.value || '').toLowerCase();
-            const filtered = swipe.filter(p =>
-                !search ||
-                p.text.toLowerCase().includes(search) ||
-                p.author.toLowerCase().includes(search) ||
-                p.pillar.toLowerCase().includes(search)
-            );
+            const engagementLevels = ['high', 'medium', 'low'];
+            const filtered = swipe.filter(p => {
+                const matchesSearch = !search || p.text.toLowerCase().includes(search) || p.author.toLowerCase().includes(search) || p.pillar.toLowerCase().includes(search);
+                const matchesFilter = activeFilter === 'all' || p.pillar === activeFilter || p.engagement === activeFilter;
+                return matchesSearch && matchesFilter;
+            });
+            document.getElementById('postCount').textContent = `${filtered.length} post${filtered.length !== 1 ? 's' : ''}${activeFilter !== 'all' ? ` (filtered from ${swipe.length})` : ''}`;
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="empty"><div class="icon">📋</div><p>No posts yet. Add posts or ask your AI to browse LinkedIn for you.</p></div>`;
+                container.innerHTML = `<div class="empty"><div class="icon">📋</div><p>No posts match your filters. Try a different filter or search term.</p></div>`;
                 return;
             }
             container.innerHTML = filtered.map(p => `
@@ -1104,7 +1499,18 @@
             currentGeneratedPost = post;
             document.getElementById('genPreview').textContent = post;
             document.getElementById('genOutput').classList.add('show');
+            updateCharCounter(post);
             document.getElementById('genOutput').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateCharCounter(text) {
+            const len = text.length;
+            const words = text.trim().split(/\s+/).filter(w => w).length;
+            const readMin = Math.max(1, Math.ceil(words / 200));
+            const countEl = document.getElementById('charCount');
+            countEl.textContent = len;
+            countEl.className = 'count ' + (len <= 1300 ? 'green' : len <= 1800 ? 'orange' : 'red');
+            document.getElementById('readInfo').textContent = `${words} words · ~${readMin} min read`;
         }
 
         function copyPost() {
@@ -1140,6 +1546,7 @@
             drafts.unshift(draft);
             save('drafts', drafts);
             showToast('💾 Draft saved!');
+            logActivity('💾', `Saved draft: ${draft.title}`);
             renderDrafts();
         }
 
@@ -1181,6 +1588,7 @@
                 save('drafts', drafts);
                 renderDrafts();
                 renderCalendar();
+                logActivity('✅', `Marked as posted: ${draft.title}`);
                 showToast('✅ Marked as posted!');
             }
         }
@@ -1250,6 +1658,7 @@
                 <div class="cal-day-header ${isPostingDay ? 'posting-day' : ''}">
                     <span class="day-label">${dayNames[i]}</span>
                     <span class="day-date">${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>
+                    ${isToday ? '<span class="today-badge">TODAY</span>' : ''}
                     ${isPostingDay ? '<span class="posting-badge">POST DAY</span>' : ''}
                 </div>
                 <div class="cal-day-content">
@@ -1257,11 +1666,11 @@
                         `<div class="cal-post">
                             <div class="cal-post-title">${esc(assignedDraft.title)}</div>
                             <div class="cal-post-status">${assignedDraft.status === 'posted' ? '✅ Posted' : '📝 Draft'}</div>
+                            ${assignedDraft.status !== 'posted' ? `<button class="btn btn-ghost btn-sm" onclick="unassignDraft('${dateKey}')" style="margin-top:4px;font-size:11px;padding:4px 8px;">✕ Remove</button>` : ''}
                         </div>` :
                         (isPostingDay ?
                             `<button class="btn btn-ghost btn-sm" onclick="openAssignModal('${dateKey}')" style="width:100%;">+ Assign Draft</button>` :
-                            `<div class="cal-empty">—</div>`)
-                    }
+                            `<div class="cal-empty">—</div>`)}
                 </div>
             </div>
         `;
@@ -1296,6 +1705,14 @@
             showToast('📅 Draft assigned!');
         }
 
+        function unassignDraft(dateKey) {
+            const calData = JSON.parse(localStorage.getItem(STORAGE_KEYS.calendar) || '{}');
+            delete calData[dateKey];
+            localStorage.setItem(STORAGE_KEYS.calendar, JSON.stringify(calData));
+            renderCalendar();
+            showToast('Removed from calendar');
+        }
+
         // ═══════════════════════════════════════════
         // DASHBOARD
         // ═══════════════════════════════════════════
@@ -1317,14 +1734,45 @@
         <div class="stat-card"><div class="stat-number">${thisMonth.length}</div><div class="stat-label">This Month</div></div>
     `;
 
-            // Pillar chart
+            // Weekly goal
+            const now = new Date();
+            const weekStart = new Date(now); weekStart.setDate(now.getDate() - now.getDay() + 1);
+            const postsThisWeek = posted.filter(p => new Date(p.postedDate || p.date) >= weekStart).length;
+            const goalFilled = Math.min(postsThisWeek, 3);
+            document.getElementById('weeklyGoal').innerHTML = `
+        <div class="weekly-goal">
+            <div class="goal-dots">
+                ${[0, 1, 2].map(i => `<div class="goal-dot ${i < goalFilled ? 'filled' : ''}">${i < goalFilled ? '✓' : ''}</div>`).join('')}
+            </div>
+            <div class="goal-info">
+                <div class="goal-title">${goalFilled}/3 posts this week</div>
+                <div class="goal-sub">${goalFilled >= 3 ? '🎉 Goal reached!' : `${3 - goalFilled} more to go`}</div>
+            </div>
+        </div>`;
+
+            // Donut chart
             const pillars = ['AI in Daily PM Work', 'PropFlow AI', 'Practical Tools', 'Industry Insights', 'Behind the Scenes'];
-            const maxCount = Math.max(1, ...pillars.map(p => drafts.filter(d => d.pillar === p).length));
-            document.getElementById('pillarChart').innerHTML = pillars.map(p => {
-                const count = drafts.filter(d => d.pillar === p).length;
-                const pct = (count / maxCount * 100);
-                return `<div class="pillar-bar"><div class="pillar-name">${p}</div><div class="pillar-fill"><div class="pillar-fill-inner" style="width:${pct}%"></div></div><div class="pillar-count">${count}</div></div>`;
-            }).join('');
+            const targets = [40, 20, 20, 10, 10];
+            const colors = ['#6366f1', '#3b82f6', '#22c55e', '#f59e0b', '#ef4444'];
+            const total = Math.max(1, drafts.length);
+            const counts = pillars.map(p => drafts.filter(d => d.pillar === p).length);
+            const pcts = counts.map(c => (c / total * 100));
+            let gradientParts = []; let cumulative = 0;
+            counts.forEach((c, i) => {
+                const pct = pcts[i] || (counts.every(x => x === 0) ? 20 : 0);
+                gradientParts.push(`${colors[i]} ${cumulative}% ${cumulative + pct}%`);
+                cumulative += pct;
+            });
+            if (cumulative < 100) gradientParts.push(`var(--surface2) ${cumulative}% 100%`);
+            document.getElementById('pillarChart').innerHTML = `
+        <div class="donut-container">
+            <div class="donut-chart" style="background: conic-gradient(${gradientParts.join(', ')});">
+                <div class="donut-center"><span class="num">${drafts.length}</span><span class="lbl">drafts</span></div>
+            </div>
+            <div class="donut-legend">
+                ${pillars.map((p, i) => `<div class="legend-item"><span class="legend-dot" style="background:${colors[i]}"></span>${p.replace('AI in Daily PM Work', 'AI in PM')} <span style="font-weight:600;margin-left:4px;">${counts[i]}</span><span class="legend-target">target ${targets[i]}%</span></div>`).join('')}
+            </div>
+        </div>`;
 
             // Streak
             const streak = calculateStreak(posted);
@@ -1333,8 +1781,26 @@
             <div class="streak-number">${streak > 0 ? '🔥'.repeat(Math.min(streak, 5)) : '⬜'}</div>
             <div class="stat-number">${streak}</div>
             <div class="streak-label">consecutive weeks with 3+ posts</div>
-        </div>
-    `;
+        </div>`;
+
+            // Activity feed
+            const activities = JSON.parse(localStorage.getItem(STORAGE_KEYS.activity) || '[]');
+            if (activities.length === 0) {
+                document.getElementById('activityFeed').innerHTML = '<div class="empty" style="padding:16px;"><p>No activity yet. Start creating posts!</p></div>';
+            } else {
+                document.getElementById('activityFeed').innerHTML = activities.slice(0, 15).map(a => {
+                    const ago = getTimeAgo(new Date(a.time));
+                    return `<div class="activity-item"><span class="activity-icon">${a.icon}</span><span>${esc(a.text)}</span><span class="activity-time">${ago}</span></div>`;
+                }).join('');
+            }
+        }
+
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            if (seconds < 60) return 'just now';
+            if (seconds < 3600) return Math.floor(seconds / 60) + 'm ago';
+            if (seconds < 86400) return Math.floor(seconds / 3600) + 'h ago';
+            return Math.floor(seconds / 86400) + 'd ago';
         }
 
         function calculateStreak(posted) {
@@ -1354,6 +1820,45 @@
                 else break;
             }
             return streak;
+        }
+
+        // ═══════════════════════════════════════════
+        // EXPORT / IMPORT
+        // ═══════════════════════════════════════════
+        function exportAllData() {
+            const data = {};
+            Object.entries(STORAGE_KEYS).forEach(([key, storageKey]) => {
+                data[key] = JSON.parse(localStorage.getItem(storageKey) || (key === 'calendar' ? '{}' : '[]'));
+            });
+            data._exported = new Date().toISOString();
+            data._version = '1.0';
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `linkedin-engine-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click(); URL.revokeObjectURL(url);
+            showToast('📦 Backup downloaded!');
+            logActivity('📦', 'Exported data backup');
+        }
+
+        function importAllData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!confirm(`Import backup from ${data._exported ? new Date(data._exported).toLocaleDateString() : 'unknown date'}? This will replace your current data.`)) return;
+                    Object.entries(STORAGE_KEYS).forEach(([key, storageKey]) => {
+                        if (data[key]) localStorage.setItem(storageKey, JSON.stringify(data[key]));
+                    });
+                    showToast('📥 Data imported!');
+                    logActivity('📥', 'Imported data backup');
+                    renderSwipeFile(); renderDrafts(); renderDashboard();
+                } catch (err) { showToast('⚠️ Invalid backup file'); }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
         }
 
         // ═══════════════════════════════════════════
